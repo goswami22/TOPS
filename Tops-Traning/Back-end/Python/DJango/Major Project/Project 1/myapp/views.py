@@ -18,11 +18,11 @@ def index(request):
 
 def contact(request):
     if request.method == 'POST':
-        Contact.objects.create(
+        Contact.objects.create(                                                     
             name=request.POST['name'],
             email=request.POST['email'],
-            mobile=request.POST['mobile'],
-            message=request.POST['message']
+            mobile=request.POST['mobile'],  
+            message=request.POST['message']             
         )
         msg="Contact Saved Successfully"
         return render(request, 'contact.html',{'msg':msg})
