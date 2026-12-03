@@ -8,3 +8,14 @@ class Contact(models.Model):
     
     def __str__(self):
         return self.name
+    
+class User(models.Model):
+    fname = models.CharField(max_length=100)
+    lname = models.CharField(max_length=100)
+    email = models.EmailField()
+    phone = models.PositiveIntegerField()
+    address = models.TextField()
+    password = models.CharField()
+    
+    def __str__(self):
+        return self.fname + ' ' + self.lname

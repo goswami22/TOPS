@@ -41,9 +41,20 @@
                     </li>
                 </ul>
                 <ul class="navbar-nav">
+
+                    {% if request.session.email %}
+                    
+                    <li class="nav-item">
+                        <a class="nav-link" aria-current="page" href="{% url 'logout' %}"><i>({{request.session.fname}})</i> Logout</a>
+                    </li>
+                    {% else %}
                     <li class="nav-item">
                         <a class="nav-link" aria-current="page" href="{% url 'signup' %}">Sign up</a>
                     </li>
+                    <li class="nav-item">
+                        <a class="nav-link" aria-current="page" href="{% url 'login' %}">Login</a>
+                    </li>
+                    {% endif %}
                 </ul>
             </div>
         </div>
