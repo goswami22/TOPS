@@ -94,7 +94,10 @@
 
 							{% if request.session.email %}
 							<li>
-								<a href="{% url 'logout' %}"><i>({{request.session.fname}})</i> Logout</a>
+								<a href="{% url 'profile' %}"><i>({{request.session.fname}})</i> Profile</a>
+							</li>
+							<li>
+								<a href="{% url 'logout' %}"><i></i> Logout</a>
 							</li>
 							{% else %}
 							<li>

@@ -73,3 +73,42 @@ def logout(request):
     except:
         msg = 'Logout successfull'
         return render(request, 'login.html',{'msg': msg})
+    
+def Change_password(request):
+    if request.method == 'POST':
+        user = User.objects.get(email=request.session['email'])
+        if user.password == request.POST['old_password']:
+            if request.POST['new_password'] ==request.POST['cnpassword']:
+                if user.password != request.POST['new_password']:
+                    user.password = request.POST['new_password']
+                    user.save()
+                    del request.session['email']
+                    del request.session['fname']
+                    msg = 'Your password successfully changed. please Login again'                
+                    return render(request, 'login.html', {'msg': msg})        
+                else:
+                    msg = 'New password not same as old password'
+                    return render(request, 'Change-password.html', {'msg': msg})        
+            else:
+                msg = 'New Password and Confirm Password Not match'
+                return render(request, 'Change-password.html', {'msg': msg})    
+        else:
+            msg = 'Password Does not match'
+            return render(request, 'Change-password.html', {'msg': msg})
+        
+    else:
+        return render(request, 'Change-password.html')
+
+def profile(request):
+    user = User.objects.get(email = request.session['email'])
+    if request.method == 'POST':
+        user.fname = request.POST['fname']
+        user.lname = request.POST['lname']
+        user.email = request.POST['email']
+        user.phone = request.POST['phone']
+        user.address = request.POST['address']
+        user.save()
+        msg = 'User updated successfully'
+        return render(request, 'profile.html', {'user': user, 'msg': msg })
+    else:
+        return render(request, 'profile.html', {'user': user})
