@@ -1,0 +1,13 @@
+import React from 'react'
+import Home from './website/pages/Home'
+
+
+function App() {
+  return (
+    <div>
+      <Home/>
+    </div>
+  )
+}
+
+export default App

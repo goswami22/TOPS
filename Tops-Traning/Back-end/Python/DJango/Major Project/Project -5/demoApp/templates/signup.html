@@ -16,7 +16,7 @@
     <div class="container">
         <div class="contact-wrapper">
             {% if msg %}
-                 <p class="text-success mb-2 bold">{{msg}}</p>
+            <p class="text-success mb-2 bold">{{msg}}</p>
             {% endif %}
             <div class="row g-0">
                 <!-- Signup Form -->
@@ -30,44 +30,65 @@
                             </p>
                         </div>
                         <hr>
-                        <form action="{% url 'signup' %}" method="POST">
+                        <form action="{% url 'signup' %}" method="POST" enctype="multipart/form-data">
                             {% csrf_token %}
                             <div class="row">
+                                <div class="col-md-12 mb-3">
+                                    <label class="form-label">User Type</label>
+                                    <select name="usertype" class="form-select" required>
+                                        <option value="">--- Select User ---</option>
+                                        <option value="buyer">Buyer</option>
+                                        <option value="seller">Seller</option>
+                                    </select>
+                                </div>
+
                                 <div class="col-md-6 mb-3">
                                     <label class="form-label">First Name</label>
-                                    <input type="text" name="fname" class="form-control" placeholder="Enter first name" required>
+                                    <input type="text" name="fname" class="form-control" placeholder="Enter first name"
+                                        required>
                                 </div>
 
                                 <div class="col-md-6 mb-3">
                                     <label class="form-label">Last Name</label>
-                                    <input type="text" name="lname" class="form-control" placeholder="Enter last name" required>
+                                    <input type="text" name="lname" class="form-control" placeholder="Enter last name"
+                                        required>
                                 </div>
                             </div>
 
                             <div class="mb-3">
                                 <label class="form-label">Email Address</label>
-                                <input type="email" name="email" class="form-control" placeholder="Enter your email" required>
+                                <input type="email" name="email" class="form-control" placeholder="Enter your email"
+                                    required>
                             </div>
-                            
+
                             <div class="mb-3">
                                 <label class="form-label">Phone</label>
-                                <input type="number" name="phone" class="form-control" placeholder="Enter phone number" required>
+                                <input type="number" name="phone" class="form-control" placeholder="Enter phone number"
+                                    required>
                             </div>
-                            
+
+                            <div class="mb-3">
+                                <label class="form-label">Profile Picture</label>
+                                <input type="file" name="profile_picture" class="form-control"
+                                    placeholder="Select Picture" required>
+                            </div>
+
                             <div class="mb-4">
                                 <label class="form-label">Address</label>
                                 <textarea class="form-control" name="address" rows="5" placeholder="Enter Address"
-                                required></textarea>
+                                    required></textarea>
                             </div>
-                            
+
                             <div class="mb-3">
                                 <label class="form-label">Password</label>
-                                <input type="password" name="password" class="form-control" placeholder="Enter password" required>
+                                <input type="password" name="password" class="form-control" placeholder="Enter password"
+                                    required>
                             </div>
-                            
+
                             <div class="mb-3">
                                 <label class="form-label">Confirm Password</label>
-                                <input type="password" name="cpassword" class="form-control" placeholder="Enter your confirm pasword" required>
+                                <input type="password" name="cpassword" class="form-control"
+                                    placeholder="Enter your confirm pasword" required>
                             </div>
 
                             <button type="submit" class="btn btn-submit btn-primary">
@@ -76,7 +97,7 @@
                             </button>
 
                         </form>
-                        
+
                     </div>
                 </div>
 

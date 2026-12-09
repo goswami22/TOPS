@@ -88,24 +88,23 @@ def profile(request):
 def change_password(request):
     if request.method == 'POST':
         user = User.objects.get(email = request.session['email'])
-        if user.password != request.POST['old_password']:
-            msg = 'Old password is incorrect'
-            return render(request, 'change-password.html', {'msg': msg})
-
-        if request.POST['new_password'] == request.POST['old_password']:
-            msg = 'Your new password must be different from your old password'
-            return render(request, 'change-password.html', {'msg': msg})
-
-        if request.POST['new_password'] != request.POST['confirm_password']:
-            msg = 'New password and confirmation do not match'
-            return render(request, 'change-password.html', {'msg': msg})
-
-        user.password = request.POST['new_password']
-        user.save()
-        del request.session['email']
-        del request.session['fname']
-        msg = 'Your password changed successfully. Please log in again!'
-        return render(request, 'login.html', {'msg': msg})
-            
+        if user.password == request.POST['old_password']:
+            if request.POST['new_password'] == request.POST['confirm_password']:
+                if user.password != request.POST['new_password']:
+                    user.password = request.POST['new_password']
+                    user.save()
+                    request.session.pop('email', None)
+                    request.session.pop('fname', None)
+                    msg = 'Password Change successfull. please login again'
+                    return render(request, 'login.html',{'msg': msg})
+                else:
+                    msg = 'New Password are differnt to old password'
+                    return render(request, 'change-password.html', {'msg': msg})    
+            else:
+                msg = 'New Password and confirn password Does not match'
+                return render(request, 'change-password.html', {'msg': msg})
+        else:
+            msg = 'Password incorrect'
+            return render(request, 'change-password.html')
     else: 
         return render(request, 'change-password.html')

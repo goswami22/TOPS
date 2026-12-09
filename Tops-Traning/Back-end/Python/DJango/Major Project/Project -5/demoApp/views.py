@@ -34,7 +34,8 @@ def signup(request):
                     email = request.POST['email'],
                     phone = request.POST['phone'],
                     address = request.POST['address'],
-                    password = request.POST['password']
+                    password = request.POST['password'],
+                    usertype = request.POST['usertype']
                 )
                 msg = 'User Signup Successfully'
                 return render(request, 'signup.html', {'msg':msg})
@@ -52,7 +53,10 @@ def login(request):
             if user.password == request.POST['password']:
                 request.session['email']=user.email
                 request.session['fname']=user.fname
-                return render(request, 'index.html')
+                if user.usertype == 'buyer': 
+                    return render(request, 'index.html')
+                else:
+                    return render(request, 'seller-index.html')
             else:
                 msg = 'Password incorrect'
                 return render(request, 'login.html', {'msg': msg})
@@ -95,7 +99,6 @@ def Change_password(request):
         else:
             msg = 'Password Does not match'
             return render(request, 'Change-password.html', {'msg': msg})
-        
     else:
         return render(request, 'Change-password.html')
 
@@ -108,6 +111,7 @@ def profile(request):
         user.phone = request.POST['phone']
         user.address = request.POST['address']
         user.save()
+        request.session['fname'] = user.fname   
         msg = 'User updated successfully'
         return render(request, 'profile.html', {'user': user, 'msg': msg })
     else:
